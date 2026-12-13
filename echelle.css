@@ -17,3 +17,8 @@
   html { zoom: .8; }
   :root { --rx-echelle: .8; --rx-vh: 1.25vh; --rx-vw: 1.25vw; }
 }
+
+/* Arrivée sur « …#top » (13.12.2026) : l'ancre est posée sur le bandeau d'image, SOUS le menu.
+   Le navigateur faisait donc défiler la page jusqu'au bandeau et le menu sortait de l'écran.
+   Une marge plus haute que tout l'en-tête ramène l'arrivée tout en haut de la page. */
+#top { scroll-margin-top: 100vh; }
