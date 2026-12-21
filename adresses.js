@@ -19,13 +19,21 @@ export const FAMILLES = [
     erp: 'https://realxpert-erp-five.vercel.app',
     immo: 'https://realxpert-immobilier-ten.vercel.app',
   },
+  // Les noms de domaine du client : tout le public sous realxpert.ch (le domaine est porté par
+  // l'application, qui relaie le site commercial et, sous /espace, l'espace client).
+  {
+    app: 'https://realxpert.ch',
+    site: 'https://realxpert.ch/espace',
+    erp: 'https://pro-realxpert.ch',
+    immo: 'https://realxpert.ch',
+  },
 ]
 
 const sansProtocole = adresse => String(adresse || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '').toLowerCase()
 
 /** La famille à laquelle appartient un hôte ; la famille d'origine s'il est inconnu. */
 export function familleDe(hote) {
-  const h = sansProtocole(hote)
+  const h = sansProtocole(hote).replace(/^www\./, '')
   return FAMILLES.find(f => Object.values(f).some(a => sansProtocole(a) === h)) || FAMILLES[0]
 }
 
