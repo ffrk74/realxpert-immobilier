@@ -17,8 +17,9 @@
 // touche pas.
 
 import { ouvrirDicteeDirecte, ErreurDictee } from './dictee-direct.js?v=1'
+import { ADRESSES } from './adresses.js?v=1'
 
-const APPLICATION = 'https://orchids-realexpert-02.vercel.app'
+const APPLICATION = ADRESSES.app
 const MICRO = '[data-r="micro"]'
 const CHAMP = '[data-r="heroinput"]'
 const ZONE = '[data-r="herostart"]'

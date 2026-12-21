@@ -34,6 +34,10 @@
 
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 import { monterSaisieTelephone, formaterPourAffichage } from './telephone.js?v=6'
+import { ADRESSES, ramenerLesLiens } from './adresses.js?v=1'
+
+// Les liens écrits en dur dans les pages suivent l'installation en cours (adresses.js).
+ramenerLesLiens()
 
 const supabase = createClient(
   'https://mmhutoipdzwkvaufucko.supabase.co',
@@ -42,7 +46,7 @@ const supabase = createClient(
 
 // La discussion est servie par l'application : c'est là que tourne le moteur de
 // l'experte, et donc toujours sa dernière version.
-const APPLICATION_DISCUSSION = 'https://orchids-realexpert-02.vercel.app/discussion'
+const APPLICATION_DISCUSSION = `${ADRESSES.app}/discussion`
 const MEMOIRE_QUESTION = 'realxpert_question_initiale'
 
 const LANGUE = (decodeURIComponent(location.pathname).match(/-\s*(FR|DE|EN|IT)\.dc\.html/i)
@@ -181,7 +185,7 @@ const T = {
 
 const EMAIL_VALIDE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/
 // La page des comptes, où mène le lien « choisir un nouveau mot de passe » de l'e-mail.
-const PAGE_COMPTES = 'https://realxpert-site.vercel.app/compte.html'
+const PAGE_COMPTES = `${ADRESSES.site}/compte.html`
 
 /** Par le code d'erreur d'abord : un numéro déjà rattaché à un autre compte a le même libellé anglais
  *  (« already been registered ») qu'une adresse déjà prise (26.10). */
