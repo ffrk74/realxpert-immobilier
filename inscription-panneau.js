@@ -34,15 +34,12 @@
 
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 import { monterSaisieTelephone, formaterPourAffichage } from './telephone.js?v=6'
-import { ADRESSES, ramenerLesLiens } from './adresses.js?v=1'
+import { ADRESSES, ramenerLesLiens, BASES, CLE_SESSION } from './adresses.js?v=1'
 
 // Les liens écrits en dur dans les pages suivent l'installation en cours (adresses.js).
 ramenerLesLiens()
 
-const supabase = createClient(
-  'https://mmhutoipdzwkvaufucko.supabase.co',
-  'sb_publishable_nt9NW_tnbeEes4lRWmEUbA_YaIe6sX2',
-)
+const supabase = createClient(BASES.comptes, BASES.cleComptes, { auth: { storageKey: CLE_SESSION } })
 
 // La discussion est servie par l'application : c'est là que tourne le moteur de
 // l'experte, et donc toujours sa dernière version.
@@ -531,7 +528,7 @@ async function reprendreAuSms(user) {
   return true
 }
 
-const FONCTION_CODE_SMS = 'https://mmhutoipdzwkvaufucko.supabase.co/functions/v1/valider-code-sms'
+const FONCTION_CODE_SMS = `${BASES.comptes}/functions/v1/valider-code-sms`
 /** Un code SMS refusé par Supabase (il n'accepte que le dernier) : est-ce un code précédent encore valable ?
  *  `true` (numéro confirmé), `'essais'` (trop de codes faux), sinon `false`. */
 async function validerCodeAnterieur(code) {

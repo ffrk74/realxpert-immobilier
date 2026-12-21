@@ -4,8 +4,9 @@
 
 const PAGES = require('../outils/pages.json')
 
-const BASE = 'https://mmhutoipdzwkvaufucko.supabase.co'
-const CLE_PUBLIQUE = 'sb_publishable_nt9NW_tnbeEes4lRWmEUbA_YaIe6sX2' // clé publique (lecture seule, RLS)
+// Réglables par installation (variables du projet chez l'hébergeur) ; sans réglage, la base d'origine.
+const BASE = process.env.RX_BASE_COMPTES || 'https://mmhutoipdzwkvaufucko.supabase.co'
+const CLE_PUBLIQUE = process.env.RX_CLE_COMPTES || 'sb_publishable_nt9NW_tnbeEes4lRWmEUbA_YaIe6sX2' // clé publique (lecture seule, RLS)
 const DOMAINE = 'https://www.realxpert.ch'
 
 let memoire = { lu: 0, lignes: null }

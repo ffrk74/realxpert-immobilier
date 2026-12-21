@@ -1,9 +1,10 @@
+import { BASES } from './adresses.js?v=1'
 // Inscription à la newsletter depuis le pied de page du site (Franck, 25.10.2026 : « inscription à la newsletter
 // en footer »). Le formulaire du gabarit (champ e-mail + « S'abonner maintenant ») envoie l'adresse à la fonction
 // « newsletter » de la base des comptes, qui envoie un e-mail de confirmation (double opt-in) : l'adresse n'est
 // abonnée qu'après le clic sur le lien. Le gabarit recopie le DOM : écoute globale, sur le pied de page seulement.
 
-const FONCTION = 'https://mmhutoipdzwkvaufucko.supabase.co/functions/v1/newsletter'
+const FONCTION = `${BASES.comptes}/functions/v1/newsletter`
 
 const chemin = decodeURIComponent(location.pathname)
 const LANGUE = ((chemin.match(/^\/(fr|de|en|it)(\/|$)/) || chemin.match(/[-\s](FR|DE|EN|IT)\.dc\.html$/i) || [])[1]
