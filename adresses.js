@@ -44,7 +44,7 @@ export const ADRESSES = familleDe(typeof location !== 'undefined' ? location.hos
 // La base des comptes de chaque installation (adresse et clé PUBLIQUE, lecture soumise aux règles
 // d'accès). Tant que l'interrupteur est à false, toutes les installations lisent la base d'origine :
 // le passer à true branche les sites du client sur SA base (à ne faire qu'une fois celle-ci réglée).
-export const BASES_DU_CLIENT_ACTIVES = false
+export const BASES_DU_CLIENT_ACTIVES = true
 
 const BASE_D_ORIGINE = { comptes: 'https://mmhutoipdzwkvaufucko.supabase.co', cleComptes: 'sb_publishable_nt9NW_tnbeEes4lRWmEUbA_YaIe6sX2' }
 const BASE_DU_CLIENT = { comptes: 'https://nwiynvgozxqvvvugtwls.supabase.co', cleComptes: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53aXludmdvenhxdnZ2dWd0d2xzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NjgxODksImV4cCI6MjExMzQ0NDE4OX0.RwYJ0MUaGY4DSVHwULJ977YhGcWl8HoLsaS01Cghh-E' }
