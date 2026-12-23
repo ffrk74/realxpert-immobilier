@@ -27,6 +27,18 @@ function lirePage(fichier) {
   return null
 }
 
+// Sur l'installation du client (sa base est réglée chez l'hébergeur), les liens des pages, écrits avec les adresses
+// d'origine, partent avec les siennes : un lien ouvert sans survol, copié ou lu par un moteur de recherche est bon
+// aussi (23.12.2026 ; adresses.js le faisait seulement au clic).
+const INSTALLATION_CLIENT = /nwiynvgozxqvvvugtwls/.test(process.env.RX_BASE_COMPTES || '')
+const LIENS = [
+  ['https://realxpert-site.vercel.app', 'https://realxpert.ch/espace'],
+  ['https://orchids-realexpert-02.vercel.app', 'https://realxpert.ch'],
+  ['https://realxpert-erp.vercel.app', 'https://pro-realxpert.ch'],
+  ['https://realxpert-immobilier.vercel.app', 'https://realxpert.ch'],
+]
+const liensDeLInstallation = html => INSTALLATION_CLIENT ? LIENS.reduce((t, [a, b]) => t.split(a).join(b), html) : html
+
 module.exports = async (req, res) => {
   const { p, l } = req.query || {}
   const def = PAGES.find(x => x.page === p && x.langue === l)
@@ -36,7 +48,7 @@ module.exports = async (req, res) => {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8')
     return res.end('Page introuvable')
   }
-  let page = html
+  let page = liensDeLInstallation(html)
   try {
     const lignes = await referencement()
     const ref = ligne(lignes, p, l)
@@ -69,7 +81,7 @@ module.exports = async (req, res) => {
       IMAGES[p] ? `<meta property="og:image" content="${origine}${IMAGES[p].replace('{l}', l)}">` : '',
       `<script type="application/ld+json">${JSON.stringify(donnees).replace(/</g, '\\u003c')}</script>`,
     ].filter(Boolean).join('\n')
-    page = html.replace(/<title>[\s\S]*?<\/title>\s*/i, '').replace(/<head>/i, `<head>\n${tete}`)
+    page = page.replace(/<title>[\s\S]*?<\/title>\s*/i, '').replace(/<head>/i, `<head>\n${tete}`)
   } catch (e) {
     console.error('[page] tête non écrite :', e.message)
   }
