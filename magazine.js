@@ -43,9 +43,9 @@ const icone = nom => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidde
 
 const STYLE = `
 .rxm { position: relative; color: #eef3fb; font-family: 'Inter', system-ui, sans-serif; }
-/* Le site est réduit à 80 % sur ordinateur (echelle.css, zoom) : la liseuse est remise à l'échelle réelle,
+/* Le site est réduit à 80 ou 90 % sur ordinateur (echelle.css, zoom) : la liseuse est remise à l'échelle réelle,
    sinon page-flip calculerait la position du doigt ou de la souris avec un écart de 20 %. */
-@media (min-width: 1024px) { .rxm { zoom: 1.25; } }
+@media (min-width: 1024px) { .rxm { zoom: calc(1 / var(--rx-echelle, .8)); } }
 .rxm *, .rxm *::before, .rxm *::after { box-sizing: border-box; }
 .rxm button { font: inherit; color: inherit; cursor: pointer; }
 .rxm-outils { display: flex; justify-content: flex-end; gap: 10px; margin: 0 auto 14px; max-width: 1200px; }
