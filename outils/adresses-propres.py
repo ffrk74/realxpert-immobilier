@@ -177,6 +177,9 @@ def liens_propres(s):
             s = re.sub(r'href="' + re.escape(forme) + r'(#[^"]*)?"', lambda m: f'href="{chemin}{m.group(1) or ""}"', s)
     for ancienne, nouvelle in ANCIENNES.items():
         s = re.sub(r'href="' + re.escape(ancienne) + r'(#[^"]*)?"', lambda m: f'href="{nouvelle}{m.group(1) or ""}"', s)
+    # Jamais de « #top » au bout d'une adresse (Franck, 01.01.2027, référencement) : une page s'ouvre déjà en haut.
+    # Les liens « #top » internes à une page restent ; haut-de-page.js efface l'ancre de la barre d'adresse.
+    s = re.sub(r'(href="/[^"#]*)#top"', r'\1"', s)
     # Accueil : le sélecteur de langue du gabarit construit le nom du fichier.
     s = s.replace("(c === 'fr' ? 'RealXpert - FR.dc.html' : 'RealXpert-' + c.toUpperCase() + '.dc.html')", "('/' + c)")
     return s
@@ -209,6 +212,7 @@ for t in TABLE:
 idx = lire("index.html")
 idx = re.sub(r"var page = \{[^}]*\}\[langue\] \|\| '[^']*';\s*location\.replace\(encodeURI\(page\) \+ location\.hash\);",
              "var page = { de: '/de', en: '/en', it: '/it' }[langue] || '/fr';\n    location.replace(page + location.hash);", idx)
+idx = idx.replace("location.replace(page + location.hash);", "location.replace(page + (location.hash === '#top' ? '' : location.hash));")
 idx = idx.replace("url=RealXpert%20-%20FR.dc.html", "url=/fr")  # repli sans JavaScript
 idx = adresses_absolues(idx)
 ecrire("index.html", idx)
@@ -223,5 +227,8 @@ config = {
                 + [{"source": "/sitemap.xml", "destination": "/api/sitemap"}],
     "functions": {"api/page.js": {"includeFiles": "{*.dc.html,outils/pages.json}"}},
 }
+# Ce que cet outil ne gère pas (en-têtes de sécurité, 22.12.2026…) est repris tel quel : sans cela, chaque
+# passage les effaçait du site (constaté le 01.01.2027).
+config = {**json.loads(lire("vercel.json")), **config}
 ecrire("vercel.json", json.dumps(config, ensure_ascii=False, indent=2) + "\n")
 print("terminé :", len(TABLE), "pages")

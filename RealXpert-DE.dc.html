@@ -17,12 +17,12 @@
 <link rel="preload" as="image" href="/uploads/accueil-lausanne.webp" media="(min-width: 901px)" fetchpriority="high">
 <link rel="preload" as="image" href="/uploads/accueil-lausanne-mobile.webp" media="(max-width: 900px)" fetchpriority="high">
 <script src="/support.js"></script>
-<script type="module" src="/newsletter.js?v=7440ffb4a2"></script>
+<script type="module" src="/newsletter.js?v=4e13fccd8e"></script>
 <script type="module" src="/hero-saisie.js?v=4"></script>
 <script type="module" src="/dictee.js?v=7"></script>
 <script type="module" src="/parallaxe.js?v=4"></script>
 <script type="module" src="/inscription-panneau.js?v=13"></script>
-<script type="module" src="/haut-de-page.js?v=2"></script>
+<script type="module" src="/haut-de-page.js?v=3"></script>
 <script type="module" src="/menus.js?v=1"></script>
 <script type="module" src="/mot-de-passe.js?v=1"></script>
 </head>
@@ -221,17 +221,17 @@
   <!-- ============ HEADER ============ -->
   <header style="position:relative; z-index:50; background:#ffffff; border-bottom:1px solid #e8edf3;">
     <div data-r="hdr" style="max-width:1600px; margin:0 auto; padding:20px 28px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
-      <a href="/de#top" style="display:block;">
+      <a href="/de" style="display:block;">
         <img src="/uploads/logo-realxpert-color-trim.webp" alt="RealXpert — Ihr Schweizer Immobilienexperte" data-r="logo" style="display:block; height:60px; width:auto;" />
       </a>
       <nav data-r="navdesk" style="display:flex; flex:1; align-items:center; justify-content:space-between; gap:24px; margin-left:20px;">
         <div style="display:flex; flex:1; align-items:center; justify-content:center; gap:38px;">
-          <a href="/de#top" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Unsere Lösung</a>
-          <a href="/de/schweizer-immobilien-ki-verkauf#top" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Verkaufen</a>
-          <a href="/de/schweizer-immobilien-ki-kauf#top" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Kaufen</a>
-          <a href="/de/ueber-realxpert#top" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Über uns</a>
-          <a href="/de/unsere-partner#top" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Unsere Partner</a>
-          <a href="/de/kontakt#top" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Kontakt</a>
+          <a href="/de" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Unsere Lösung</a>
+          <a href="/de/schweizer-immobilien-ki-verkauf" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Verkaufen</a>
+          <a href="/de/schweizer-immobilien-ki-kauf" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Kaufen</a>
+          <a href="/de/ueber-realxpert" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Über uns</a>
+          <a href="/de/unsere-partner" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Unsere Partner</a>
+          <a href="/de/kontakt" style="font-size:20px; font-weight:600; color:#0c1f2c; white-space:nowrap; transition:opacity .12s ease, transform .08s ease;" style-hover="opacity:0.65;" style-active="transform:scale(0.94);">Kontakt</a>
         </div>
         <div style="display:flex; align-items:center; gap:18px;">
         <div style="position:relative;">
@@ -269,12 +269,12 @@
     </div>
     <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
       <div data-r="drawer" style="display:none; background:#ffffff; border-top:1px solid #e2e8ee; box-shadow:0 26px 50px -20px rgba(10,25,45,0.45); padding:8px 20px 22px;">
-        <a href="/de#top" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Unsere Lösung</a>
-        <a href="/de/schweizer-immobilien-ki-verkauf#top" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Verkaufen</a>
-        <a href="/de/schweizer-immobilien-ki-kauf#top" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Kaufen</a>
-        <a href="/de/ueber-realxpert#top" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Über uns</a>
-        <a href="/de/unsere-partner#top" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Unsere Partner</a>
-        <a href="/de/kontakt#top" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Kontakt</a>
+        <a href="/de" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Unsere Lösung</a>
+        <a href="/de/schweizer-immobilien-ki-verkauf" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Verkaufen</a>
+        <a href="/de/schweizer-immobilien-ki-kauf" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Kaufen</a>
+        <a href="/de/ueber-realxpert" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Über uns</a>
+        <a href="/de/unsere-partner" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Unsere Partner</a>
+        <a href="/de/kontakt" onClick="{{ closeNav }}" style="display:block; font-size:17px; font-weight:700; color:#0c1f2c; padding:15px 14px; margin:0 -14px; border-radius:10px; border-bottom:1px solid #eef2f6; transition:background .12s ease;" style-hover="background:#eef4fb;" style-active="background:#cfe2fa;">Kontakt</a>
         <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
           <a href="#top" onClick="{{ openPanel }}" style="background:#ffb90d; color:#fff; font-weight:800; font-size:16px; padding:14px 20px; border-radius:12px; text-align:center;">Kostenlos testen</a>
           <a href="https://realxpert-site.vercel.app/Mon%20compte%20-%20DE.dc.html" style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:15.5px; font-weight:700; color:#0c1f2c; padding:12px; border:1px solid #dce3ea; border-radius:12px; cursor:pointer;">
@@ -977,8 +977,8 @@
             <a href="/de/unsere-partner" style="color:#a9bfd8; font-size:14px;">Unsere Partner</a>
             <a href="/de/immo-magazin" style="color:#a9bfd8; font-size:14px;">Immo Magazin</a>
             <a href="/de/kontakt" style="color:#a9bfd8; font-size:14px;">Kontakt</a>
-            <a href="/de/datenschutz#top" style="color:#a9bfd8; font-size:14px;">Datenschutzerklärung</a>
-            <a href="/de/agb#top" style="color:#a9bfd8; font-size:14px;">Allgemeine Geschäftsbedingungen</a>
+            <a href="/de/datenschutz" style="color:#a9bfd8; font-size:14px;">Datenschutzerklärung</a>
+            <a href="/de/agb" style="color:#a9bfd8; font-size:14px;">Allgemeine Geschäftsbedingungen</a>
           </div>
         </div>
 
@@ -1029,7 +1029,7 @@
             <input type="tel" placeholder="Telefon" style="font-family:inherit; font-size:15px; color:#0c1f2c; background:#f7f9fb; border:1px solid #dce3ea; border-radius:11px; padding:13px 15px;" style-focus="border-color:#4a72b8; background:#fff;">
             <input type="password" placeholder="Passwort" style="font-family:inherit; font-size:15px; color:#0c1f2c; background:#f7f9fb; border:1px solid #dce3ea; border-radius:11px; padding:13px 15px;" style-focus="border-color:#4a72b8; background:#fff;">
 
-            <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; margin-top:2px;"><input type="checkbox" style="flex:0 0 auto; width:17px; height:17px; margin:2px 0 0; accent-color:#1d4fb0; cursor:pointer;"><span style="font-size:14px; line-height:1.5; color:#5a6b78;">Ich möchte die RealXpert-Ratschläge erhalten, um mein Immobilienprojekt besser umzusetzen. Freiwillig und jederzeit widerrufbar.</span></label><button style="width:100%; background:#ffb90d; color:#fff; border:none; font-family:inherit; font-size:16px; font-weight:800; padding:15px; border-radius:12px; cursor:pointer; box-shadow:0 12px 26px -10px rgba(224,160,47,0.7); margin-top:2px;" style-hover="filter:brightness(1.04);" style-active="transform:scale(0.985);">Meine erste Beratung erhalten →</button><p style="font-size:12.5px; line-height:1.55; color:#8a97a3; margin:0; text-align:center;">Indem Sie fortfahren, akzeptieren Sie unsere <a href="/de/agb#top" target="_blank" rel="noopener" style="color:#7d8b99; text-decoration:underline;">Allgemeinen Geschäftsbedingungen</a> und bestätigen, unsere <a href="/de/datenschutz#top" target="_blank" rel="noopener" style="color:#7d8b99; text-decoration:underline;">Datenschutzerklärung</a> zur Kenntnis genommen zu haben.</p>
+            <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; margin-top:2px;"><input type="checkbox" style="flex:0 0 auto; width:17px; height:17px; margin:2px 0 0; accent-color:#1d4fb0; cursor:pointer;"><span style="font-size:14px; line-height:1.5; color:#5a6b78;">Ich möchte die RealXpert-Ratschläge erhalten, um mein Immobilienprojekt besser umzusetzen. Freiwillig und jederzeit widerrufbar.</span></label><button style="width:100%; background:#ffb90d; color:#fff; border:none; font-family:inherit; font-size:16px; font-weight:800; padding:15px; border-radius:12px; cursor:pointer; box-shadow:0 12px 26px -10px rgba(224,160,47,0.7); margin-top:2px;" style-hover="filter:brightness(1.04);" style-active="transform:scale(0.985);">Meine erste Beratung erhalten →</button><p style="font-size:12.5px; line-height:1.55; color:#8a97a3; margin:0; text-align:center;">Indem Sie fortfahren, akzeptieren Sie unsere <a href="/de/agb" target="_blank" rel="noopener" style="color:#7d8b99; text-decoration:underline;">Allgemeinen Geschäftsbedingungen</a> und bestätigen, unsere <a href="/de/datenschutz" target="_blank" rel="noopener" style="color:#7d8b99; text-decoration:underline;">Datenschutzerklärung</a> zur Kenntnis genommen zu haben.</p>
           </div>
 
           <p style="text-align:center; font-size:14px; color:#5a6b78; margin:22px 0 0;">Sie haben bereits ein Konto? <a href="#top" style="color:#1d4fb0; font-weight:700;">Anmelden</a></p>

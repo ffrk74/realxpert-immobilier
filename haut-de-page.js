@@ -49,6 +49,32 @@ function mettreAJour() {
   bouton.tabIndex = visible ? 0 : -1
 }
 
+// Adresses sans « #top » (Franck, 01.01.2027, référencement) : .ch/xxx-xxx, jamais .ch/xxx-xxx#top.
+// Les liens vers une page n'ont plus l'ancre ; restent les anciennes adresses déjà partagées et les
+// boutons « #top » d'une même page. Le navigateur fait son travail (défiler, fermer un panneau),
+// puis l'ancre est effacée de la barre d'adresse.
+function effacerAncreHaut() {
+  if (location.hash === '#top') history.replaceState(history.state, '', location.pathname + location.search)
+}
+addEventListener('hashchange', effacerAncreHaut)
+if (document.readyState === 'complete') effacerAncreHaut()
+else addEventListener('load', effacerAncreHaut)
+
+// Un lien vers la page où l'on est déjà (menu, logo, boutons) remonte en haut, comme avant avec
+// « #top », au lieu de recharger la page et de perdre ce qui est en train d'être écrit.
+addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  const lien = e.target.closest?.('a[href]')
+  if (!lien || lien.target || lien.hasAttribute('download')) return
+  const vers = new URL(lien.href, location.href)
+  if (vers.hash || vers.origin !== location.origin || vers.pathname !== location.pathname || vers.search !== location.search) return
+  e.preventDefault()
+  // Un panneau ouvert par l'adresse (« #rx-signup ») se ferme comme avant, puis l'ancre est effacée.
+  if (location.hash) { location.hash = '#top'; return }
+  const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: doux ? 'smooth' : 'auto' })
+})
+
 addEventListener('scroll', mettreAJour, { passive: true })
 addEventListener('resize', mettreAJour)
 new MutationObserver(mettreAJour).observe(document.documentElement, { childList: true, subtree: true })
