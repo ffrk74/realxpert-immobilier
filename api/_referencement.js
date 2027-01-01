@@ -7,7 +7,10 @@ const PAGES = require('../outils/pages.json')
 // Réglables par installation (variables du projet chez l'hébergeur) ; sans réglage, la base d'origine.
 const BASE = process.env.RX_BASE_COMPTES || 'https://mmhutoipdzwkvaufucko.supabase.co'
 const CLE_PUBLIQUE = process.env.RX_CLE_COMPTES || 'sb_publishable_nt9NW_tnbeEes4lRWmEUbA_YaIe6sX2' // clé publique (lecture seule, RLS)
-const DOMAINE = 'https://www.realxpert.ch'
+// Le site est à realxpert.ch ; « www » n'est qu'un renvoi vers lui. Annoncer « www » à Google donnait deux
+// informations contraires (01.01.2027) : toute adresse de la base en « www » est donc ramenée au vrai domaine.
+const DOMAINE = 'https://realxpert.ch'
+const sansWww = url => url.replace(/^https?:\/\/www\.realxpert\.ch(?=\/|$)/i, DOMAINE)
 
 let memoire = { lu: 0, lignes: null }
 
@@ -34,7 +37,7 @@ const ligne = (lignes, page, langue) => lignes.find(x => x.page === page && x.la
 /** L'URL canonique : celle de la base, sinon le domaine + l'adresse propre de la page. */
 function canonique(lignes, page, langue) {
   const def = PAGES.find(x => x.page === page && x.langue === langue)
-  return ligne(lignes, page, langue).canonique || (def ? DOMAINE + def.chemin : DOMAINE)
+  return sansWww(ligne(lignes, page, langue).canonique || (def ? DOMAINE + def.chemin : DOMAINE))
 }
 
 const echapper = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

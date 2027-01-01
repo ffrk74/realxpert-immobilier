@@ -3,7 +3,7 @@
 # Franck (22.10.2026) : méta-titres et méta-descriptions de la page « Immo Magazine » dans les 4 langues,
 # « permettre de manager ces informations + URL canonique » — décisions : page publique sur ce site avec le
 # flip book du magazine, rubrique « Référencement » dans l'ERP, toutes les pages, canoniques sur
-# www.realxpert.ch avec des adresses propres (/fr/vendre, /de/kaufen…).
+# realxpert.ch avec des adresses propres (/fr/vendre, /de/kaufen…).
 #
 # Ce script (relançable sans risque) :
 #   1. crée les pages « Immo Magazine - XX.dc.html » à partir de la page Contact de chaque langue ;

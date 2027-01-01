@@ -5,4 +5,4 @@ Allow: /
 Disallow: /api/
 Disallow: /outils/
 
-Sitemap: https://www.realxpert.ch/sitemap.xml
+Sitemap: https://realxpert.ch/sitemap.xml
