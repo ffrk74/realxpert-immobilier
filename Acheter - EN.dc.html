@@ -32,20 +32,23 @@
   /* Chiffres de « Des données concrètes » : plus grands sur mobile et tablette (maquette de Franck, 27.09). */
   @media (max-width: 900px) { [data-r="g3s"] [data-r="big"] { font-size: 46px !important; letter-spacing: -0.02em !important; } }
   @media (max-width: 520px) { [data-r="g3s"] [data-r="big"] { font-size: 42px !important; } }
-  /* Page Acheter sur téléphone (Franck, 02.01.2027) : même photo, même taille de maison (un quart de l'écran, à droite).
-     Elle est posée depuis le BAS du bandeau, comme le texte : la fin des lignes tombe sur le bois et les vitres, et le mur
-     blanc ne passe que derrière de petits mots, sur tous les téléphones et dans les 4 langues. Ciel prolongé en haut de
-     l'image, voile bleu à 10 % et ombre resserrée derrière le paragraphe. */
+  /* Page Acheter sur téléphone (Franck, 02.01.2027) : aucun mot ne passe sur la maison. La première phrase occupe toute la
+     largeur, dans le ciel ; la seconde (« Avec RealXpert… », data-r="suite") forme une colonne plus étroite, à côté de la
+     maison. Même photo, même taille de maison (un quart de l'écran, à droite) ; elle est posée depuis le BAS du bandeau,
+     comme le texte. Contrôlé de 320 à 520 points dans les 4 langues : si ce texte ou les boutons changent, recontrôler. */
   @media (max-width: 520px) {
     section[data-r="hero"] {
       background-color: #1e6cc0 !important;
-      background-image: linear-gradient(to top, rgba(10,45,95,0) 300px, rgba(10,45,95,0.1) 350px, rgba(10,45,95,0.1) 480px, rgba(10,45,95,0) 580px), url('/uploads/slider-acheter-mobile.webp') !important;
+      background-image: radial-gradient(ellipse 78% 200px at 22% calc(100% - 430px), rgba(8,62,142,0.32) 0%, rgba(8,62,142,0.27) 45%, rgba(8,62,142,0) 100%), url('/uploads/slider-acheter-mobile.webp') !important;
       background-size: 100% 100%, auto 1244px !important;
-      background-position: 0 0, left calc(85vw - 493px) bottom -40px !important;
+      background-position: 0 0, left calc(85vw - 493px) bottom -46px !important;
       background-repeat: no-repeat !important;
     }
-    section[data-r="hero"] p { text-shadow: 0 1px 3px rgba(8,20,40,0.45), 0 1px 12px rgba(8,20,40,0.55) !important; }
-    section[data-r="hero"] [data-r="herocta"] > a[href="#risque-local"] { background: rgba(12,39,80,0.34) !important; }
+    section[data-r="hero"] [data-r="heroinner"] > div > span:first-child { margin-bottom: 14px !important; }
+    section[data-r="hero"] h1 { margin-bottom: 14px !important; }
+    section[data-r="hero"] p { line-height: 1.55 !important; margin-bottom: 26px !important; text-shadow: 0 1px 3px rgba(8,20,40,0.45), 0 1px 12px rgba(8,20,40,0.5) !important; }
+    section[data-r="hero"] p > [data-r="suite"] { display: block; margin-top: 8px; padding-right: calc(15vw + 32px); }
+    section[data-r="hero"] [data-r="herocta"] > a[href="#risque-local"] { background: rgba(12,39,80,0.5) !important; -webkit-backdrop-filter: blur(4px); }
   }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -223,7 +226,7 @@
       <div style="max-width:680px;">
         <span style="display:inline-block; font-size:13px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#ffffff; background:linear-gradient(135deg,#ff5a3c,#e01f3d); padding:7px 15px; border-radius:100px; margin-bottom:20px;">Buy</span>
         <h1 style="font-size:46px; font-weight:800; line-height:1.14; letter-spacing:-0.02em; margin:0 0 22px; color:#ffffff; text-shadow:0 2px 24px rgba(8,20,40,0.55);">Buy your property at the best price, without overpaying by tens of thousands of francs</h1>
-        <p style="font-size:17.5px; line-height:1.7; color:#ffffff; font-weight:600; margin:0 0 32px; max-width:620px; text-shadow:0 1px 10px rgba(8,20,40,0.5);">A purchase commits several hundred thousand, even several million francs, and every decision about the price, the checks, the offer or the negotiation shapes what you will actually pay. With RealXpert, you know what to check, how far to negotiate and when to walk away, to keep a bad decision from costing you tens of thousands of francs.</p>
+        <p style="font-size:17.5px; line-height:1.7; color:#ffffff; font-weight:600; margin:0 0 32px; max-width:620px; text-shadow:0 1px 10px rgba(8,20,40,0.5);">A purchase commits several hundred thousand, even several million francs, and every decision about the price, the checks, the offer or the negotiation shapes what you will actually pay. <span data-r="suite">With RealXpert, you know what to check, how far to negotiate and when to walk away, to keep a bad decision from costing you tens of thousands of francs.</span></p>
         <div data-r="herocta" style="display:flex; flex-wrap:wrap; gap:14px; margin-bottom:22px;">
           <a href="/en" class="rx-btn" data-r="ctabtn" style="display:inline-block; background:linear-gradient(135deg,#ff5a3c,#e01f3d); color:#fff; font-weight:800; font-size:16.5px; padding:17px 32px; border-radius:12px; box-shadow:0 18px 38px -10px rgba(224,31,61,0.75); text-shadow:0 1px 2px rgba(0,0,0,0.25);">Check before I buy →</a>
           <a href="#risque-local" class="rx-btn" style="display:inline-block; background:rgba(255,255,255,0.16); border:2px solid #ffffff; color:#fff; font-weight:800; font-size:16.5px; padding:16px 28px; border-radius:12px; backdrop-filter:blur(4px);">See what a mistake could cost me</a>
