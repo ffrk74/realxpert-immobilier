@@ -15,7 +15,8 @@
 <link rel="preload" as="script" href="/vendor/react-dom.production.min.js">
 <script>window.__resources = Object.assign(window.__resources || {}, { "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "/vendor/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "/vendor/react-dom.production.min.js" });</script>
 <link rel="preload" as="image" href="/uploads/slider-vendre.webp" media="(min-width: 901px)" fetchpriority="high">
-<link rel="preload" as="image" href="/uploads/slider-vendre-mobile.webp" media="(max-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="/uploads/slider-vendre-tablette.webp" media="(min-width: 521px) and (max-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="/uploads/slider-vendre-mobile.webp" media="(max-width: 520px)" fetchpriority="high">
 <script src="/support.js"></script>
 <script type="module" src="/newsletter.js?v=4e13fccd8e"></script>
 <script type="module" src="/inscription-panneau.js?v=13"></script>
@@ -32,8 +33,10 @@
   /* Chiffres de « Des données concrètes » : plus grands sur mobile et tablette (maquette de Franck, 27.09). */
   @media (max-width: 900px) { [data-r="g3s"] [data-r="big"] { font-size: 46px !important; letter-spacing: -0.02em !important; } }
   @media (max-width: 520px) { [data-r="g3s"] [data-r="big"] { font-size: 42px !important; } }
-  /* Page Vendre sur mobile et tablette : la même photo sans le nuage qui passait derrière le texte (demande de Franck, 27.09). */
-  @media (max-width: 900px) { [data-r="hero"] { background-image: url('/uploads/slider-vendre-mobile.webp') !important; } }
+  /* Page Vendre sur téléphone et tablette (Franck, 02.01.2027) : la même photo en hauteur — du ciel seul derrière
+     le texte, le couple au centre, sous le cadre blanc (d'où la place laissée en bas). */
+  @media (max-width: 900px) { section[data-r="hero"] { background-image: url('/uploads/slider-vendre-tablette.webp') !important; background-position: 57% bottom !important; padding-bottom: 236px !important; } }
+  @media (max-width: 520px) { section[data-r="hero"] { background-image: url('/uploads/slider-vendre-mobile.webp') !important; background-position: center bottom !important; padding-bottom: 232px !important; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,8 +208,8 @@
         <h1 style="font-size:46px; font-weight:800; line-height:1.14; letter-spacing:-0.02em; margin:0 0 22px; color:#ffffff; text-shadow:0 2px 24px rgba(8,20,40,0.55);">Vendez votre propriété au meilleur prix, sans perdre inutilement des dizaines de milliers de francs</h1>
         <p style="font-size:17.5px; line-height:1.7; color:#ffffff; font-weight:600; margin:0 0 32px; max-width:620px; text-shadow:0 1px 10px rgba(8,20,40,0.5);">Chaque décision peut influencer le prix final de votre vente : estimation, prix, agence, courtier, stratégie ou négociation. RealXpert vous aide à faire les bons choix au bon moment pour défendre votre prix et éviter les erreurs qui peuvent vous coûter cher.</p>
         <div data-r="herocta" style="display:flex; flex-wrap:nowrap; gap:14px; margin-bottom:22px;">
-          <a href="/fr" class="rx-btn" style="display:inline-block; white-space:nowrap; background:linear-gradient(135deg,#5a86d6,#1d4fb0); color:#fff; font-weight:800; font-size:16.5px; padding:17px 32px; border-radius:12px; box-shadow:0 18px 38px -10px rgba(29,79,176,0.75); text-shadow:0 1px 2px rgba(0,0,0,0.25);">Vérifier avant de vendre →</a>
-          <a href="#risque-local" class="rx-btn" style="display:inline-block; white-space:nowrap; background:rgba(255,255,255,0.16); border:2px solid #ffffff; color:#fff; font-weight:800; font-size:16.5px; padding:16px 28px; border-radius:12px; backdrop-filter:blur(4px);">Voir ce qu'une erreur peut me coûter</a>
+          <a href="/fr" class="rx-btn" style="display:inline-block; white-space:nowrap; background:linear-gradient(135deg,#5a86d6,#1d4fb0); color:#fff; font-weight:800; font-size:16.5px; padding:17px 32px; border-radius:12px; box-shadow:0 18px 38px -10px rgba(12,39,80,0.75), inset 0 0 0 1px rgba(255,255,255,0.35); text-shadow:0 1px 2px rgba(0,0,0,0.25);">Vérifier avant de vendre →</a>
+          <a href="#risque-local" class="rx-btn" style="display:inline-block; white-space:nowrap; background:rgba(12,39,80,0.26); border:2px solid #ffffff; color:#fff; font-weight:800; font-size:16.5px; padding:16px 28px; border-radius:12px; backdrop-filter:blur(4px);">Voir ce qu'une erreur peut me coûter</a>
         </div>
         <div data-r="herotrust" style="display:inline-flex; flex-wrap:wrap; align-items:center; gap:10px 22px; background:#ffffff; border:1px solid #e2e8ee; padding:14px 24px; border-radius:14px; box-shadow:0 16px 34px -14px rgba(8,20,40,0.45);">
           <span style="display:inline-flex; align-items:center; gap:9px; font-size:15px; font-weight:700; color:#0c2740;"><span style="width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,#5a86d6,#1d4fb0); color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800;">✓</span>Sans engagement</span>
