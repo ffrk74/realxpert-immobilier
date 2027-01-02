@@ -14,7 +14,8 @@
 <link rel="preload" as="script" href="/vendor/react.production.min.js">
 <link rel="preload" as="script" href="/vendor/react-dom.production.min.js">
 <script>window.__resources = Object.assign(window.__resources || {}, { "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "/vendor/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "/vendor/react-dom.production.min.js" });</script>
-<link rel="preload" as="image" href="/uploads/LA BONNE.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/uploads/LA BONNE.webp" media="(min-width: 521px)" fetchpriority="high">
+<link rel="preload" as="image" href="/uploads/slider-acheter-mobile.webp" media="(max-width: 520px)" fetchpriority="high">
 <script src="/support.js"></script>
 <script type="module" src="/newsletter.js?v=4e13fccd8e"></script>
 <script type="module" src="/inscription-panneau.js?v=13"></script>
@@ -31,6 +32,21 @@
   /* Chiffres de « Des données concrètes » : plus grands sur mobile et tablette (maquette de Franck, 27.09). */
   @media (max-width: 900px) { [data-r="g3s"] [data-r="big"] { font-size: 46px !important; letter-spacing: -0.02em !important; } }
   @media (max-width: 520px) { [data-r="g3s"] [data-r="big"] { font-size: 42px !important; } }
+  /* Page Acheter sur téléphone (Franck, 02.01.2027) : même photo, même taille de maison (un quart de l'écran, à droite).
+     Elle est posée depuis le BAS du bandeau, comme le texte : la fin des lignes tombe sur le bois et les vitres, et le mur
+     blanc ne passe que derrière de petits mots, sur tous les téléphones et dans les 4 langues. Ciel prolongé en haut de
+     l'image, voile bleu à 10 % et ombre resserrée derrière le paragraphe. */
+  @media (max-width: 520px) {
+    section[data-r="hero"] {
+      background-color: #1e6cc0 !important;
+      background-image: linear-gradient(to top, rgba(10,45,95,0) 300px, rgba(10,45,95,0.1) 350px, rgba(10,45,95,0.1) 480px, rgba(10,45,95,0) 580px), url('/uploads/slider-acheter-mobile.webp') !important;
+      background-size: 100% 100%, auto 1244px !important;
+      background-position: 0 0, left calc(85vw - 493px) bottom -40px !important;
+      background-repeat: no-repeat !important;
+    }
+    section[data-r="hero"] p { text-shadow: 0 1px 3px rgba(8,20,40,0.45), 0 1px 12px rgba(8,20,40,0.55) !important; }
+    section[data-r="hero"] [data-r="herocta"] > a[href="#risque-local"] { background: rgba(12,39,80,0.34) !important; }
+  }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
